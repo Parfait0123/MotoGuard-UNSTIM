@@ -1,0 +1,39 @@
+sequenceDiagram
+    autonumber
+    actor AD as Administrateur
+    participant W as Application web d'administration
+    participant A as API MotoGuard
+    participant DB as Base de données
+    box rgb(234,242,251) Dispositif embarqué
+        participant M as Microcontrôleur ESP32
+        participant S as Capteur d'empreintes
+    end
+    actor P as Propriétaire
+
+    AD->>W: Choisit la moto et le propriétaire
+    W->>A: POST /enrolements (moto, utilisateur)
+    A->>DB: Vérifie l'identité et la moto
+    DB-->>A: Données valides
+    A->>A: Génère un code d'enrôlement à usage unique
+    A-->>W: Code d'enrôlement
+    W-->>AD: Affiche le code
+
+    AD->>M: Saisit le code dans l'application (liaison Bluetooth)
+    M->>A: Vérifie le code (HTTPS)
+    A-->>M: Code valide
+    M->>S: Active le mode enrôlement
+    loop 3 captures du même doigt
+        M-->>P: Demande de poser le doigt
+        P->>S: Pose le doigt
+        S->>S: Capture l'empreinte
+    end
+    S->>S: Fusionne les captures et crée le modèle
+    S-->>M: Emplacement du modèle (numéro)
+    M->>A: POST /modeles (emplacement, doigt)
+    A->>DB: Crée ModeleEmpreinte et Autorisation PERMANENTE
+    A->>DB: Journalise l'événement ENROLEMENT
+    A-->>M: 201 Créé
+    M-->>P: LED verte, enrôlement réussi
+    A-->>W: Enrôlement confirmé
+    W-->>AD: Confirmation affichée
+    Note over S,M: Le modèle d'empreinte reste dans le capteur. Le serveur ne reçoit que le numéro d'emplacement.

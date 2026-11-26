@@ -1,0 +1,50 @@
+flowchart TD
+    subgraph U["Utilisateur"]
+        U1(["Début"]) --> U2["Approche de la moto"]
+        U3["Pose le doigt sur le capteur"]
+        U4["Démarrer le moteur"]
+    end
+
+    subgraph M["Module embarqué"]
+        M0["échecs = 0"]
+        M1["Capturer l'empreinte"]
+        M2["Comparer aux modèles enregistrés"]
+        M3["Vérifier l'autorisation"]
+        D1{"Accès accordé ?"}
+        M4["Allumer la LED rouge"]
+        M5["échecs = échecs + 1"]
+        D2{"Accès refusé et échecs inférieur à 3 ?"}
+        D3{"Accès accordé ?"}
+        M6["Fermer le relais d'allumage"]
+        M7["Allumer la LED verte"]
+        M8["Journaliser DEMARRAGE_AUTORISE"]
+        M9["Verrouiller le démarrage"]
+        M10["Déclencher le buzzer et la LED"]
+        M11["Obtenir la position GPS"]
+        M12["Envoyer le SMS au propriétaire"]
+        M13["Transmettre l'alerte au serveur"]
+    end
+
+    subgraph S["Serveur"]
+        S1["Enregistrer l'événement"]
+        S2["Enregistrer l'alerte"]
+        S3["Notifier l'administrateur et l'agent de sécurité"]
+    end
+
+    subgraph AG["Agent de sécurité"]
+        A1["Prendre en charge l'alerte"]
+        A2(["Fin"])
+    end
+
+    U2 --> M0 --> U3 --> M1 --> M2 --> M3 --> D1
+    D1 -- non --> M4 --> M5 --> D2
+    D1 -- oui --> D2
+    D2 -- oui --> U3
+    D2 -- non --> D3
+    D3 -- oui --> M6 --> M7
+    M7 --> U4
+    M7 --> M8 --> S1
+    D3 -- non, 3 échecs --> M9
+    M9 --> M10
+    M9 --> M11 --> M12
+    M9 --> M13 --> S2 --> S3 --> A1 --> A2

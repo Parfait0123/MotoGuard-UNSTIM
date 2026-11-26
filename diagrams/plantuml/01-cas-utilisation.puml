@@ -1,0 +1,84 @@
+@startuml 01-cas-utilisation
+!include _style.puml
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #EAF2FB
+  BorderColor #2F5D8A
+  FontColor #1F3A5F
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5D8A
+  FontColor #1F3A5F
+}
+skinparam rectangle {
+  BackgroundColor #F8FBFE
+  BorderColor #2F5D8A
+  FontColor #1F3A5F
+}
+
+title MotoGuard UNSTIM - Diagramme de cas d'utilisation
+
+actor "Conducteur\nautorisé" as Cond
+actor "Propriétaire" as Prop
+actor "Invité" as Inv
+actor "Voleur" as Vol #F5B7B1
+
+actor "Administrateur" as Adm
+actor "Agent de\nsécurité" as Agent
+actor "Réseau GSM" as GSM <<système>>
+actor "Service GPS" as GPS <<système>>
+
+Prop --|> Cond
+Inv --|> Cond
+
+rectangle "MotoGuard UNSTIM" {
+  usecase "Démarrer la moto" as UCDem
+  usecase "S'authentifier\npar empreinte" as UCAuth
+  usecase "Déverrouiller\nen mode secours" as UCSec
+  usecase "Accorder un accès\ntemporaire" as UCAcc
+  usecase "Consulter\nl'historique" as UCHist
+  usecase "Enrôler une empreinte" as UCEnr
+  usecase "Révoquer une\nautorisation" as UCRev
+  usecase "Gérer motos et\nutilisateurs" as UCGer
+  usecase "Superviser les alertes" as UCSup
+  usecase "Déclencher une alerte" as UCAl
+  usecase "Envoyer une\nnotification" as UCNot
+  usecase "Localiser la moto" as UCLoc
+  usecase "Détecter un\ndéplacement suspect" as UCDet
+  usecase "Tenter de\ndémarrer la moto" as UCTen
+}
+
+Cond --> UCDem
+Prop --> UCSec
+Prop --> UCAcc
+Prop --> UCHist
+
+Adm --> UCEnr
+Adm --> UCRev
+Adm --> UCGer
+Adm --> UCHist
+Adm --> UCSup
+Agent --> UCSup
+Agent --> UCLoc
+
+Vol --> UCTen #C0392B
+Vol --> UCDet #C0392B
+
+UCDem ..> UCAuth : <<include>>
+UCTen ..> UCAuth : <<include>>
+UCSec ..> UCAuth : <<extend>>\n(doigt non reconnu)
+UCAl ..> UCAuth : <<extend>>\n(3 échecs consécutifs)
+UCDet ..> UCAl : <<include>>
+UCAl ..> UCNot : <<include>>
+UCLoc ..> UCAl : <<extend>>\n(position jointe)
+
+UCNot -- GSM
+UCLoc -- GPS
+
+note bottom of UCNot
+  Le propriétaire reçoit
+  aussi la notification.
+end note
+@enduml

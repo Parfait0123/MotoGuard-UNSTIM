@@ -1,0 +1,69 @@
+@startuml 05-activites
+!include _style.puml
+skinparam activity {
+  BackgroundColor #EAF2FB
+  BorderColor #2F5D8A
+  FontColor #1F3A5F
+  DiamondBackgroundColor #FFF8E1
+  DiamondBorderColor #C9A227
+  BarColor #2F5D8A
+}
+skinparam swimlane {
+  BorderColor #2F5D8A
+  TitleFontColor #1F3A5F
+}
+
+title MotoGuard UNSTIM - Diagramme d'activités\nde l'authentification biométrique et de l'alerte
+
+|Utilisateur|
+start
+:Approche de la moto;
+|Module embarqué|
+:échecs = 0;
+
+repeat
+  |Utilisateur|
+  :Pose le doigt sur le capteur;
+  |Module embarqué|
+  :Capturer l'empreinte;
+  :Comparer aux modèles enregistrés;
+  :Vérifier l'autorisation;
+  if (Accès accordé ?) then (non)
+    :Allumer la LED rouge;
+    :échecs = échecs + 1;
+  else (oui)
+  endif
+repeat while (Accès refusé et échecs < 3 ?) is (oui) not (non)
+
+if (Accès accordé ?) then (oui)
+  :Fermer le relais d'allumage;
+  :Allumer la LED verte;
+  fork
+    |Utilisateur|
+    :Démarrer le moteur;
+  fork again
+    |Module embarqué|
+    :Journaliser DEMARRAGE_AUTORISE;
+    |Serveur|
+    :Enregistrer l'événement;
+  end fork
+  stop
+else (non, 3 échecs)
+  |Module embarqué|
+  :Verrouiller le démarrage;
+  fork
+    :Déclencher le buzzer et la LED;
+  fork again
+    :Obtenir la position GPS;
+    :Envoyer le SMS au propriétaire;
+  fork again
+    :Transmettre l'alerte au serveur;
+    |Serveur|
+    :Enregistrer l'alerte;
+    :Notifier l'administrateur\net l'agent de sécurité;
+    |Agent de sécurité|
+    :Prendre en charge l'alerte;
+  end fork
+  stop
+endif
+@enduml

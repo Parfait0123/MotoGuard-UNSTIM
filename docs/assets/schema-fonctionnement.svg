@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 920" width="1500" height="920" font-family="DejaVu Sans, Verdana, sans-serif">
+<defs>
+<marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M0,0 L10,5 L0,10 z" fill="#2F5D8A"/></marker>
+<marker id="head-rev" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M10,0 L0,5 L10,10 z" fill="#2F5D8A"/></marker>
+</defs>
+<rect width="1500" height="920" fill="#FFFFFF"/>
+<text x="750.0" y="42" font-size="26" font-weight="bold" fill="#1F3A5F" text-anchor="middle">Fonctionnement de MotoGuard UNSTIM</text>
+<rect x="30" y="70" width="1440" height="470" rx="20" fill="#F8FBFE" stroke="#2F5D8A" stroke-width="2" stroke-dasharray="10 7"/>
+<text x="55" y="98" font-size="16" font-weight="bold" fill="#2F5D8A" text-anchor="start">Sur la moto</text>
+<rect x="30" y="570" width="1440" height="335" rx="20" fill="#F8FBFE" stroke="#2F5D8A" stroke-width="2" stroke-dasharray="10 7"/>
+<text x="55" y="598" font-size="16" font-weight="bold" fill="#2F5D8A" text-anchor="start">Hors de la moto</text>
+<rect x="60" y="115" width="210" height="70" rx="14" fill="#EAF2FB" stroke="#2F5D8A" stroke-width="2"/>
+<text x="195.0" y="156.0" font-size="15" font-weight="bold" fill="#1F3A5F" text-anchor="middle">Doigt du propriétaire</text>
+<ellipse cx="95" cy="150" rx="7" ry="11" fill="none" stroke="#2A9D8F" stroke-width="2" stroke-dasharray="14 5"/>
+<ellipse cx="95" cy="150" rx="13" ry="18" fill="none" stroke="#2A9D8F" stroke-width="2" stroke-dasharray="14 5"/>
+<ellipse cx="95" cy="150" rx="19" ry="25" fill="none" stroke="#2A9D8F" stroke-width="2" stroke-dasharray="14 5"/>
+<rect x="60" y="220" width="210" height="70" rx="14" fill="#EAF2FB" stroke="#2F5D8A" stroke-width="2"/>
+<text x="165.0" y="261.0" font-size="16" font-weight="bold" fill="#1F3A5F" text-anchor="middle">Capteur d'empreintes</text>
+<rect x="60" y="325" width="210" height="70" rx="14" fill="#EAF2FB" stroke="#2F5D8A" stroke-width="2"/>
+<text x="165.0" y="366.0" font-size="16" font-weight="bold" fill="#1F3A5F" text-anchor="middle">Accéléromètre</text>
+<rect x="60" y="430" width="210" height="70" rx="14" fill="#EAF2FB" stroke="#2F5D8A" stroke-width="2"/>
+<text x="165.0" y="471.0" font-size="16" font-weight="bold" fill="#1F3A5F" text-anchor="middle">Batterie de secours</text>
+<rect x="400" y="220" width="250" height="190" rx="16" fill="#D6E6F5" stroke="#2F5D8A" stroke-width="3"/>
+<text x="525" y="255" font-size="17" font-weight="bold" fill="#1F3A5F" text-anchor="middle">Microcontrôleur ESP32</text>
+<text x="525" y="292" font-size="13" font-weight="normal" fill="#5D6D7E" text-anchor="middle">Authentification</text>
+<text x="525" y="318" font-size="13" font-weight="normal" fill="#5D6D7E" text-anchor="middle">Contrôle de l'allumage</text>
+<text x="525" y="344" font-size="13" font-weight="normal" fill="#5D6D7E" text-anchor="middle">Gestion des alertes</text>
+<text x="525" y="370" font-size="13" font-weight="normal" fill="#5D6D7E" text-anchor="middle">Journal chiffré</text>
+<rect x="800" y="115" width="210" height="70" rx="14" fill="#EAF2FB" stroke="#2F5D8A" stroke-width="2"/>
+<text x="905.0" y="156.0" font-size="16" font-weight="bold" fill="#1F3A5F" text-anchor="middle">Relais d'allumage</text>
+<rect x="800" y="220" width="210" height="70" rx="14" fill="#EAF2FB" stroke="#2F5D8A" stroke-width="2"/>
+<text x="905.0" y="261.0" font-size="16" font-weight="bold" fill="#1F3A5F" text-anchor="middle">Buzzer et LED</text>
+<rect x="800" y="325" width="210" height="70" rx="14" fill="#EAF2FB" stroke="#2F5D8A" stroke-width="2"/>
+<text x="905.0" y="366.0" font-size="16" font-weight="bold" fill="#1F3A5F" text-anchor="middle">Module GSM/GPS</text>
+<rect x="1150" y="115" width="200" height="70" rx="14" fill="#FDF6EC" stroke="#B9770E" stroke-width="2"/>
+<text x="1250.0" y="156.0" font-size="16" font-weight="bold" fill="#1F3A5F" text-anchor="middle">Moteur de la moto</text>
+<rect x="70" y="640" width="280" height="100" rx="14" fill="#EAF2FB" stroke="#2F5D8A" stroke-width="2"/>
+<text x="210.0" y="686.0" font-size="16" font-weight="bold" fill="#1F3A5F" text-anchor="middle">Téléphone du propriétaire</text>
+<text x="210.0" y="708.0" font-size="12" font-weight="normal" fill="#5D6D7E" text-anchor="middle">reçoit le SMS d'alerte</text>
+<ellipse cx="905" cy="690" rx="135" ry="62" fill="#F2F4F4" stroke="#5D6D7E" stroke-width="2"/>
+<text x="905" y="696" font-size="16" font-weight="bold" fill="#1F3A5F" text-anchor="middle">Réseau GSM</text>
+<rect x="1100" y="610" width="340" height="190" rx="16" fill="#EAF2FB" stroke="#2F5D8A" stroke-width="3"/>
+<text x="1270" y="638" font-size="17" font-weight="bold" fill="#1F3A5F" text-anchor="middle">Serveur MotoGuard</text>
+<rect x="1130" y="655" width="280" height="36" rx="9" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="1270" y="679" font-size="14" font-weight="normal" fill="#1F3A5F" text-anchor="middle">API REST</text>
+<rect x="1130" y="701" width="280" height="36" rx="9" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="1270" y="725" font-size="14" font-weight="normal" fill="#1F3A5F" text-anchor="middle">Base de données</text>
+<rect x="1130" y="747" width="280" height="36" rx="9" fill="#FFFFFF" stroke="#2F5D8A" stroke-width="1.5"/>
+<text x="1270" y="771" font-size="14" font-weight="normal" fill="#1F3A5F" text-anchor="middle">Service de notifications</text>
+<rect x="1100" y="830" width="340" height="60" rx="14" fill="#EAF2FB" stroke="#2F5D8A" stroke-width="2"/>
+<text x="1270.0" y="856.0" font-size="16" font-weight="bold" fill="#1F3A5F" text-anchor="middle">Application web</text>
+<text x="1270.0" y="878.0" font-size="12" font-weight="normal" fill="#5D6D7E" text-anchor="middle">administrateur, agent et propriétaire</text>
+<line x1="165" y1="185" x2="165" y2="220" stroke="#2F5D8A" stroke-width="2.5" marker-end="url(#head)"/>
+<circle cx="200" cy="203" r="15" fill="#2F5D8A"/>
+<text x="200" y="208" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="255" y="207" font-size="12" font-weight="normal" fill="#5D6D7E" text-anchor="start">pose du doigt</text>
+<line x1="270" y1="250" x2="400" y2="280" stroke="#2F5D8A" stroke-width="2.5" marker-end="url(#head)"/>
+<circle cx="318" cy="253" r="15" fill="#2F5D8A"/>
+<text x="318" y="258" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="335" y="303" font-size="12" font-weight="normal" fill="#5D6D7E" text-anchor="middle">gabarit capturé</text>
+<line x1="270" y1="360" x2="400" y2="345" stroke="#5D6D7E" stroke-width="2.5" marker-end="url(#head)"/>
+<circle cx="318" cy="340" r="15" fill="#C0392B"/>
+<text x="318" y="345" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">9</text>
+<text x="322" y="378" font-size="12" font-weight="normal" fill="#5D6D7E" text-anchor="middle">mouvement détecté</text>
+<line x1="270" y1="465" x2="400" y2="400" stroke="#5D6D7E" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#head)"/>
+<text x="335" y="470" font-size="12" font-weight="normal" fill="#5D6D7E" text-anchor="middle">alimentation</text>
+<line x1="650" y1="250" x2="800" y2="150" stroke="#2F5D8A" stroke-width="2.5" marker-end="url(#head)"/>
+<circle cx="702" cy="190" r="15" fill="#2A9D8F"/>
+<text x="702" y="195" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="745" y="232" font-size="12" font-weight="normal" fill="#5D6D7E" text-anchor="middle">accès accordé</text>
+<line x1="1010" y1="150" x2="1150" y2="150" stroke="#2A9D8F" stroke-width="2.5" marker-end="url(#head)"/>
+<circle cx="1080" cy="130" r="15" fill="#2A9D8F"/>
+<text x="1080" y="135" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="1080" y="178" font-size="12" font-weight="normal" fill="#5D6D7E" text-anchor="middle">démarrage autorisé</text>
+<line x1="650" y1="305" x2="800" y2="255" stroke="#C0392B" stroke-width="2.5" marker-end="url(#head)"/>
+<circle cx="702" cy="262" r="15" fill="#C0392B"/>
+<text x="702" y="267" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="702" y="312" font-size="12" font-weight="normal" fill="#5D6D7E" text-anchor="middle">refus ou alarme</text>
+<line x1="650" y1="365" x2="800" y2="360" stroke="#2F5D8A" stroke-width="2.5" marker-start="url(#head-rev)" marker-end="url(#head)"/>
+<circle cx="725" cy="383" r="15" fill="#2F5D8A"/>
+<text x="725" y="388" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="725" y="410" font-size="12" font-weight="normal" fill="#5D6D7E" text-anchor="middle">position et alerte</text>
+<line x1="905" y1="395" x2="905" y2="628" stroke="#2F5D8A" stroke-width="2.5" marker-end="url(#head)"/>
+<text x="990" y="470" font-size="12" font-weight="normal" fill="#5D6D7E" text-anchor="middle">SMS et données (HTTPS)</text>
+<line x1="770" y1="690" x2="350" y2="690" stroke="#2F5D8A" stroke-width="2.5" marker-end="url(#head)"/>
+<circle cx="560" cy="668" r="15" fill="#2F5D8A"/>
+<text x="560" y="673" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="560" y="720" font-size="12" font-weight="normal" fill="#5D6D7E" text-anchor="middle">SMS d'alerte</text>
+<line x1="1040" y1="690" x2="1100" y2="690" stroke="#2F5D8A" stroke-width="2.5" marker-end="url(#head)"/>
+<circle cx="1070" cy="668" r="15" fill="#2F5D8A"/>
+<text x="1070" y="673" font-size="15" font-weight="bold" fill="#FFFFFF" text-anchor="middle">8</text>
+<line x1="1270" y1="800" x2="1270" y2="830" stroke="#2F5D8A" stroke-width="2.5" marker-end="url(#head)"/>
+<text x="1385" y="820" font-size="12" font-weight="normal" fill="#5D6D7E" text-anchor="middle">notifications</text>
+</svg>

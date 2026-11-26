@@ -1,0 +1,66 @@
+@startuml 04-sequence-enrolement
+!include _style.puml
+skinparam sequence {
+  ParticipantBackgroundColor #EAF2FB
+  ParticipantBorderColor #2F5D8A
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #2F5D8A
+  LifeLineBorderColor #7F9DB9
+}
+autonumber "<b>0"
+
+title MotoGuard UNSTIM - Séquence 3 : enrôlement d'un propriétaire
+
+actor "Administrateur" as AD
+participant "Application web\nd'administration" as W
+participant "API\nMotoGuard" as A
+database "Base de\ndonnées" as DB
+box "Dispositif embarqué" #F8FBFE
+  participant "Microcontrôleur\nESP32" as M
+  participant "Capteur\nd'empreintes" as S
+end box
+actor "Propriétaire" as P
+
+AD -> W : Choisit la moto et le propriétaire
+W -> A : POST /enrolements (moto, utilisateur)
+activate A
+A -> DB : Vérifie l'identité et la moto
+DB --> A : Données valides
+A -> A : Génère un code d'enrôlement\nà usage unique
+A --> W : Code d'enrôlement
+deactivate A
+W --> AD : Affiche le code
+
+AD -> M : Saisit le code dans l'application\n(liaison Bluetooth)
+activate M
+M -> A : Vérifie le code (HTTPS)
+A --> M : Code valide
+M -> S : Active le mode enrôlement
+activate S
+
+loop 3 captures du même doigt
+  M --> P : Demande de poser le doigt
+  P -> S : Pose le doigt
+  S -> S : Capture l'empreinte
+end
+
+S -> S : Fusionne les captures\net crée le modèle
+S --> M : Emplacement du modèle (numéro)
+deactivate S
+M -> A : POST /modeles (emplacement, doigt)
+activate A
+A -> DB : Crée ModeleEmpreinte\net Autorisation PERMANENTE
+A -> DB : Journalise l'événement ENROLEMENT
+A --> M : 201 Créé
+deactivate A
+M --> P : LED verte : enrôlement réussi
+deactivate M
+
+A --> W : Enrôlement confirmé
+W --> AD : Confirmation affichée
+
+note over S, M
+  Le modèle d'empreinte reste dans le capteur.
+  Le serveur ne reçoit que le numéro d'emplacement.
+end note
+@enduml

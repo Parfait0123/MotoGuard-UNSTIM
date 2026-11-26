@@ -1,0 +1,67 @@
+@startuml 04-sequence-echecs-alerte
+!include _style.puml
+skinparam sequence {
+  ParticipantBackgroundColor #EAF2FB
+  ParticipantBorderColor #2F5D8A
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #2F5D8A
+  LifeLineBorderColor #7F9DB9
+  GroupBackgroundColor #F3F8FD
+}
+autonumber "<b>0"
+
+title MotoGuard UNSTIM - Séquence 2 : échecs répétés et déclenchement de l'alerte
+
+actor "Voleur" as V #F5B7B1
+box "Dispositif embarqué" #F8FBFE
+  participant "Capteur\nd'empreintes" as S
+  participant "Microcontrôleur\nESP32" as M
+  participant "Relais\nd'allumage" as R
+  participant "Buzzer et LED" as L
+  participant "Module\nGSM/GPS" as G
+end box
+participant "API\nMotoGuard" as A
+participant "Service de\nnotifications" as N
+actor "Propriétaire" as P
+actor "Agent de sécurité" as AG
+
+M -> M : échecs = 0
+loop jusqu'à 3 tentatives refusées
+  V -> S : Pose un doigt
+  S -> M : Gabarit capturé
+  M -> M : Comparaison : aucun modèle reconnu
+  M -> L : LED rouge
+  M -> M : échecs = échecs + 1
+end
+
+M -> R : ouvrir() et verrouiller le démarrage
+M -> L : Déclenche le buzzer
+M -> G : obtenirPosition()
+G --> M : Coordonnées GPS
+
+par Alerte vers le propriétaire
+  M -> G : envoyerSms(propriétaire, position)
+  G -> P : SMS d'alerte
+else Alerte vers le serveur
+  M -> G : Transmettre l'alerte
+  G -> A : POST /alertes (HTTPS)
+  activate A
+  A -> A : Enregistre l'alerte\net l'événement
+  A -> N : Demande de notification
+  activate N
+  N -> AG : Notification web
+  N -> P : Notification web
+  deactivate N
+  A --> G : 201 Créé
+  deactivate A
+end
+
+AG -> A : Prend en charge l'alerte
+A --> AG : Alerte acquittée
+
+note over M
+  Le démarrage reste verrouillé tant que
+  le propriétaire n'a pas utilisé son empreinte
+  ou le mode secours.
+end note
+@enduml

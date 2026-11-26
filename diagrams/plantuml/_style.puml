@@ -1,0 +1,15 @@
+' Shared style for all MotoGuard UNSTIM diagrams
+skinparam dpi 150
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 12
+skinparam shadowing false
+skinparam roundCorner 14
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #2F5D8A
+skinparam ArrowFontColor #1F3A5F
+skinparam ArrowFontSize 11
+skinparam titleFontSize 18
+skinparam titleFontColor #1F3A5F
+skinparam NoteBackgroundColor #FFF8E1
+skinparam NoteBorderColor #C9A227
+skinparam NoteFontSize 11

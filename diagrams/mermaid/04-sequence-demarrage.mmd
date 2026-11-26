@@ -1,0 +1,29 @@
+sequenceDiagram
+    autonumber
+    actor P as Propriétaire
+    box rgb(234,242,251) Dispositif embarqué
+        participant S as Capteur d'empreintes
+        participant M as Microcontrôleur ESP32
+        participant R as Relais d'allumage
+        participant L as Buzzer et LED
+        participant G as Module GSM/GPS
+    end
+    participant A as API MotoGuard
+
+    P->>S: Pose le doigt
+    S->>S: Capture l'empreinte et extrait le gabarit
+    S->>M: Gabarit capturé
+    M->>M: Compare aux modèles enregistrés
+    M->>M: Vérifie l'autorisation (active et non expirée)
+    alt Accès accordé
+        M->>R: fermer()
+        R-->>M: Allumage autorisé
+        M->>L: LED verte
+        M-->>P: Moto prête à démarrer
+        P->>P: Démarre le moteur
+        M->>M: Journalise l'événement DEMARRAGE_AUTORISE
+        M->>G: Transmettre l'événement
+        G->>A: POST /evenements (HTTPS)
+        A-->>G: 201 Créé
+    end
+    Note over M,A: Si le réseau est indisponible, l'événement reste en mémoire et sera envoyé à la prochaine connexion.

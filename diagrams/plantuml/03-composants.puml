@@ -1,0 +1,86 @@
+@startuml 03-composants
+!include _style.puml
+skinparam nodesep 40
+skinparam ranksep 55
+skinparam component {
+  BackgroundColor #EAF2FB
+  BorderColor #2F5D8A
+  FontColor #1F3A5F
+}
+skinparam node {
+  BackgroundColor #F8FBFE
+  BorderColor #2F5D8A
+  FontColor #1F3A5F
+}
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #2F5D8A
+  FontColor #1F3A5F
+}
+skinparam database {
+  BackgroundColor #FDF6EC
+  BorderColor #B9770E
+}
+
+title MotoGuard UNSTIM - Diagramme de composants\n(les flèches pointillées portent le nom de l'interface requise)
+
+package "Dispositif embarqué sur la moto" {
+
+  node "Firmware embarqué (ESP32)" as FW {
+    component "Module de\ncommunication" as CM
+    component "Gestionnaire\nd'alertes" as AM
+    component "Moteur\nd'authentification" as AE
+    component "Surveillance\ndes mouvements" as MM
+    component "Contrôleur\nd'allumage" as IC
+    component "Pilote du capteur" as SD
+    component "Stockage local\nchiffré" as ST
+  }
+
+  node "Matériel" as HW {
+    component "Module\nGSM/GPS" as HG
+    component "Buzzer et LED" as HB
+    component "Accéléromètre" as HA
+    component "Relais\nd'allumage" as HR
+    component "Capteur\nd'empreintes" as HS
+  }
+}
+
+node "Serveur MotoGuard" as SRV {
+  component "API REST" as API
+  component "Service de\nnotifications" as NS
+  database "Base de\ndonnées" as DB
+}
+
+node "Poste d'administration" as ADM {
+  component "Application web\nd'administration" as WEB
+}
+
+cloud "Réseau GSM" as GSM
+
+' --- dependencies inside the firmware (client ..> provider : interface)
+AM ..> CM : ICommunication
+AM ..> AE : IAuthentification
+AM ..> MM : IMouvement
+IC ..> AE : IAuthentification
+AE ..> SD : ILectureEmpreinte
+AE ..> ST : IStockage
+
+' --- firmware to hardware
+CM -down- HG : UART
+AM -down- HB : GPIO
+MM -down- HA : I2C
+IC -down- HR : GPIO
+SD -down- HS : UART
+
+' --- remote side
+CM ..> API : IApiRest (HTTPS)
+WEB ..> API : IApiRest (HTTPS)
+API ..> DB : IPersistance
+API ..> NS : INotification
+NS ..> GSM : SMS
+
+note bottom of ST
+  Seuls les modèles d'empreinte
+  sont conservés, jamais l'image brute.
+end note
+@enduml

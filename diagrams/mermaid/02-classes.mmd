@@ -1,0 +1,179 @@
+classDiagram
+direction TB
+
+class Utilisateur {
+  <<abstract>>
+  -UUID idUtilisateur
+  -String nom
+  -String prenom
+  -String telephone
+  -String email
+  -StatutCompte statut
+  +seConnecter() boolean
+  +consulterHistorique() List~Evenement~
+}
+class Proprietaire {
+  -String matriculeEtudiant
+  +accorderAccesTemporaire(invite, duree) Autorisation
+  +demanderSecours(moto) String
+}
+class Invite {
+  -String motif
+}
+class Administrateur {
+  -String niveauAcces
+  +enroler(utilisateur, moto) Autorisation
+  +revoquerAutorisation(autorisation) void
+  +gererMotos() void
+}
+class AgentSecurite {
+  -String matriculeAgent
+  +superviserAlertes() List~Alerte~
+  +localiserMoto(moto) Coordonnees
+}
+class Moto {
+  -UUID idMoto
+  -String immatriculation
+  -String marque
+  -String modele
+  -EtatMoto etat
+  +verrouiller() void
+  +deverrouiller() void
+}
+class ModuleBiometrique {
+  -UUID idModule
+  -String versionFirmware
+  -int niveauBatterie
+  -int seuilEchecs = 3
+  -DateTime dernierContact
+  +authentifier() ResultatAuth
+  +enregistrerEmpreinte() ModeleEmpreinte
+  +journaliser(type) Evenement
+  +verrouiller() void
+}
+class CapteurEmpreintes {
+  -String reference
+  -int capaciteModeles
+  +capturer() Gabarit
+  +comparer(gabarit) int
+}
+class RelaisAllumage {
+  -EtatRelais etat
+  +fermer() void
+  +ouvrir() void
+}
+class Accelerometre {
+  -float seuilMouvement
+  +detecterMouvement() boolean
+}
+class ModuleGsmGps {
+  -String numeroSim
+  +envoyerSms(numero, message) boolean
+  +obtenirPosition() Coordonnees
+}
+class ModeleEmpreinte {
+  -UUID idModele
+  -int emplacement
+  -String doigt
+  -DateTime dateEnrolement
+}
+class Autorisation {
+  -UUID idAutorisation
+  -TypeAutorisation type
+  -DateTime dateDebut
+  -DateTime dateFin
+  -StatutAutorisation statut
+  +estValide() boolean
+  +revoquer() void
+}
+class Evenement {
+  -UUID idEvenement
+  -DateTime horodatage
+  -TypeEvenement type
+  -String detail
+}
+class Alerte {
+  -UUID idAlerte
+  -NiveauAlerte niveau
+  -float latitude
+  -float longitude
+  -StatutAlerte statut
+  +notifier() void
+  +acquitter() void
+}
+class Notification {
+  -UUID idNotification
+  -CanalNotification canal
+  -String message
+  -DateTime dateEnvoi
+  +envoyer() boolean
+}
+
+class EtatMoto {
+  <<enumeration>>
+  VERROUILLEE
+  DEVERROUILLEE
+  EN_ALARME
+}
+class TypeAutorisation {
+  <<enumeration>>
+  PERMANENTE
+  TEMPORAIRE
+}
+class StatutAutorisation {
+  <<enumeration>>
+  ACTIVE
+  EXPIREE
+  REVOQUEE
+}
+class TypeEvenement {
+  <<enumeration>>
+  DEMARRAGE_AUTORISE
+  ECHEC_AUTHENTIFICATION
+  VERROUILLAGE
+  SECOURS_UTILISE
+  MOUVEMENT_SUSPECT
+  ENROLEMENT
+  REVOCATION
+}
+class NiveauAlerte {
+  <<enumeration>>
+  MOYEN
+  CRITIQUE
+}
+class StatutAlerte {
+  <<enumeration>>
+  OUVERTE
+  ACQUITTEE
+  CLOTUREE
+}
+class CanalNotification {
+  <<enumeration>>
+  SMS
+  WEB
+}
+
+Utilisateur <|-- Proprietaire
+Utilisateur <|-- Invite
+Utilisateur <|-- Administrateur
+Utilisateur <|-- AgentSecurite
+
+Proprietaire "1" -- "1..*" Moto : possède
+Moto "1" *-- "1" ModuleBiometrique : équipée de
+ModuleBiometrique "1" *-- "1" CapteurEmpreintes
+ModuleBiometrique "1" *-- "1" RelaisAllumage
+ModuleBiometrique "1" *-- "1" Accelerometre
+ModuleBiometrique "1" *-- "1" ModuleGsmGps
+ModuleBiometrique "1" -- "0..*" ModeleEmpreinte : mémorise
+
+Utilisateur "1" -- "0..*" Autorisation : bénéficie de
+Proprietaire "1" -- "0..*" Autorisation : accorde
+Autorisation "0..*" -- "1" Moto : donne accès à
+Autorisation "1" -- "1..*" ModeleEmpreinte : s'appuie sur
+
+ModuleBiometrique "1" -- "0..*" Evenement : journalise
+Evenement "0..*" -- "0..1" Utilisateur : concerne
+Evenement "1" -- "0..1" Alerte : déclenche
+Alerte "1" *-- "1..*" Notification : génère
+Notification "0..*" -- "1" Utilisateur : destinataire
+Alerte "0..*" -- "0..1" AgentSecurite : prise en charge par

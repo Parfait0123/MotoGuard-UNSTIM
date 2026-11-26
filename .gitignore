@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.nav
+*.snm
+*.vrb
+*.synctex.gz
+
+# Node (site)
+node_modules/
+.next/
+
+# Python (prototype)
+__pycache__/
+*.pyc
+.venv/

@@ -1,0 +1,42 @@
+sequenceDiagram
+    autonumber
+    actor V as Voleur
+    box rgb(234,242,251) Dispositif embarqué
+        participant S as Capteur d'empreintes
+        participant M as Microcontrôleur ESP32
+        participant R as Relais d'allumage
+        participant L as Buzzer et LED
+        participant G as Module GSM/GPS
+    end
+    participant A as API MotoGuard
+    participant N as Service de notifications
+    actor P as Propriétaire
+    actor AG as Agent de sécurité
+
+    M->>M: échecs = 0
+    loop Jusqu'à 3 tentatives refusées
+        V->>S: Pose un doigt
+        S->>M: Gabarit capturé
+        M->>M: Comparaison, aucun modèle reconnu
+        M->>L: LED rouge
+        M->>M: échecs = échecs + 1
+    end
+    M->>R: ouvrir() et verrouiller le démarrage
+    M->>L: Déclenche le buzzer
+    M->>G: obtenirPosition()
+    G-->>M: Coordonnées GPS
+    par Alerte vers le propriétaire
+        M->>G: envoyerSms(propriétaire, position)
+        G->>P: SMS d'alerte
+    and Alerte vers le serveur
+        M->>G: Transmettre l'alerte
+        G->>A: POST /alertes (HTTPS)
+        A->>A: Enregistre l'alerte et l'événement
+        A->>N: Demande de notification
+        N->>AG: Notification web
+        N->>P: Notification web
+        A-->>G: 201 Créé
+    end
+    AG->>A: Prend en charge l'alerte
+    A-->>AG: Alerte acquittée
+    Note over M: Le démarrage reste verrouillé tant que le propriétaire n'a pas utilisé son empreinte ou le mode secours.

@@ -1,0 +1,199 @@
+@startuml 02-classes
+!include _style.puml
+skinparam classAttributeIconSize 0
+skinparam nodesep 35
+skinparam ranksep 55
+skinparam class {
+  BackgroundColor #F3F8FD
+  BorderColor #2F5D8A
+  FontColor #1F3A5F
+  HeaderBackgroundColor #D6E6F5
+}
+skinparam stereotypeCBackgroundColor #2A9D8F
+
+title MotoGuard UNSTIM - Diagramme de classes
+
+abstract class Utilisateur {
+  - idUtilisateur : UUID
+  - nom : String
+  - prenom : String
+  - telephone : String
+  - email : String
+  - statut : StatutCompte
+  + seConnecter() : boolean
+  + consulterHistorique() : List<Evenement>
+}
+
+class Proprietaire {
+  - matriculeEtudiant : String
+  + accorderAccesTemporaire(invite, duree) : Autorisation
+  + demanderSecours(moto) : String
+}
+class Invite {
+  - motif : String
+}
+class Administrateur {
+  - niveauAcces : String
+  + enroler(utilisateur, moto) : Autorisation
+  + revoquerAutorisation(autorisation) : void
+  + gererMotos() : void
+}
+class AgentSecurite {
+  - matriculeAgent : String
+  + superviserAlertes() : List<Alerte>
+  + localiserMoto(moto) : Coordonnees
+}
+
+class Moto {
+  - idMoto : UUID
+  - immatriculation : String
+  - marque : String
+  - modele : String
+  - etat : EtatMoto
+  + verrouiller() : void
+  + deverrouiller() : void
+}
+
+class ModuleBiometrique {
+  - idModule : UUID
+  - versionFirmware : String
+  - niveauBatterie : int
+  - seuilEchecs : int = 3
+  - dernierContact : DateTime
+  + authentifier() : ResultatAuth
+  + enregistrerEmpreinte() : ModeleEmpreinte
+  + journaliser(type : TypeEvenement) : Evenement
+  + verrouiller() : void
+}
+
+class CapteurEmpreintes {
+  - reference : String
+  - capaciteModeles : int
+  + capturer() : Gabarit
+  + comparer(gabarit) : int
+}
+class RelaisAllumage {
+  - etat : EtatRelais
+  + fermer() : void
+  + ouvrir() : void
+}
+class Accelerometre {
+  - seuilMouvement : float
+  + detecterMouvement() : boolean
+}
+class ModuleGsmGps {
+  - numeroSim : String
+  + envoyerSms(numero, message) : boolean
+  + obtenirPosition() : Coordonnees
+}
+
+class ModeleEmpreinte {
+  - idModele : UUID
+  - emplacement : int
+  - doigt : String
+  - dateEnrolement : DateTime
+}
+
+class Autorisation {
+  - idAutorisation : UUID
+  - type : TypeAutorisation
+  - dateDebut : DateTime
+  - dateFin : DateTime
+  - statut : StatutAutorisation
+  + estValide() : boolean
+  + revoquer() : void
+}
+
+class Evenement {
+  - idEvenement : UUID
+  - horodatage : DateTime
+  - type : TypeEvenement
+  - detail : String
+}
+
+class Alerte {
+  - idAlerte : UUID
+  - niveau : NiveauAlerte
+  - latitude : float
+  - longitude : float
+  - statut : StatutAlerte
+  + notifier() : void
+  + acquitter() : void
+}
+
+class Notification {
+  - idNotification : UUID
+  - canal : CanalNotification
+  - message : String
+  - dateEnvoi : DateTime
+  + envoyer() : boolean
+}
+
+Utilisateur <|-- Proprietaire
+Utilisateur <|-- Invite
+Utilisateur <|-- Administrateur
+Utilisateur <|-- AgentSecurite
+
+Proprietaire "1" -- "1..*" Moto : possède >
+Moto "1" *-- "1" ModuleBiometrique : équipée de >
+
+ModuleBiometrique "1" *-- "1" CapteurEmpreintes
+ModuleBiometrique "1" *-- "1" RelaisAllumage
+ModuleBiometrique "1" *-- "1" Accelerometre
+ModuleBiometrique "1" *-- "1" ModuleGsmGps
+ModuleBiometrique "1" -- "0..*" ModeleEmpreinte : mémorise >
+
+Utilisateur "1" -- "0..*" Autorisation : bénéficie de >
+Proprietaire "1" -- "0..*" Autorisation : accorde >
+Autorisation "0..*" -- "1" Moto : donne accès à >
+Autorisation "1" -- "1..*" ModeleEmpreinte : s'appuie sur >
+
+ModuleBiometrique "1" -- "0..*" Evenement : journalise >
+Evenement "0..*" -- "0..1" Utilisateur : concerne >
+Evenement "1" -- "0..1" Alerte : déclenche >
+Alerte "1" *-- "1..*" Notification : génère >
+Notification "0..*" -- "1" Utilisateur : destinataire >
+Alerte "0..*" -- "0..1" AgentSecurite : prise en charge par >
+
+
+package "Énumérations" <<Rectangle>> #FDF6EC {
+enum EtatMoto {
+  VERROUILLEE
+  DEVERROUILLEE
+  EN_ALARME
+}
+enum TypeAutorisation {
+  PERMANENTE
+  TEMPORAIRE
+}
+enum StatutAutorisation {
+  ACTIVE
+  EXPIREE
+  REVOQUEE
+}
+enum TypeEvenement {
+  DEMARRAGE_AUTORISE
+  ECHEC_AUTHENTIFICATION
+  VERROUILLAGE
+  SECOURS_UTILISE
+  MOUVEMENT_SUSPECT
+  ENROLEMENT
+  REVOCATION
+}
+enum NiveauAlerte {
+  MOYEN
+  CRITIQUE
+}
+enum StatutAlerte {
+  OUVERTE
+  ACQUITTEE
+  CLOTUREE
+}
+enum CanalNotification {
+  SMS
+  WEB
+}
+}
+
+Notification -[hidden]down-> EtatMoto
+@enduml

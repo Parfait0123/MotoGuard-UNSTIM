@@ -1,0 +1,57 @@
+@startuml 04-sequence-demarrage
+!include _style.puml
+skinparam sequence {
+  ParticipantBackgroundColor #EAF2FB
+  ParticipantBorderColor #2F5D8A
+  ActorBackgroundColor #FFFFFF
+  ActorBorderColor #2F5D8A
+  LifeLineBorderColor #7F9DB9
+  GroupBackgroundColor #F3F8FD
+  BoxBackgroundColor #F8FBFE
+}
+autonumber "<b>0"
+
+title MotoGuard UNSTIM - Séquence 1 : démarrage normal par le propriétaire
+
+actor "Propriétaire" as P
+box "Dispositif embarqué" #F8FBFE
+  participant "Capteur\nd'empreintes" as S
+  participant "Microcontrôleur\nESP32" as M
+  participant "Relais\nd'allumage" as R
+  participant "Buzzer et LED" as L
+  participant "Module\nGSM/GPS" as G
+end box
+participant "API\nMotoGuard" as A
+
+P -> S : Pose le doigt
+activate S
+S -> S : Capture l'empreinte\net extrait le gabarit
+S -> M : Gabarit capturé
+deactivate S
+activate M
+M -> M : Compare aux modèles\nenregistrés
+M -> M : Vérifie l'autorisation\n(active et non expirée)
+alt Accès accordé
+  M -> R : fermer()
+  activate R
+  R --> M : Allumage autorisé
+  deactivate R
+  M -> L : LED verte
+  M --> P : Moto prête à démarrer
+  P -> P : Démarre le moteur
+  M -> M : Journalise l'événement\nDEMARRAGE_AUTORISE
+  M -> G : Transmettre l'événement
+  activate G
+  G -> A : POST /evenements (HTTPS)
+  activate A
+  A --> G : 201 Créé
+  deactivate A
+  deactivate G
+end
+deactivate M
+
+note over M, A
+  Si le réseau est indisponible, l'événement reste
+  en mémoire et sera envoyé à la prochaine connexion.
+end note
+@enduml
